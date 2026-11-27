@@ -1,9 +1,3 @@
-/* =========================================================
-   Orbit Auth — script.js
-   Form switching, validation, password toggle, simulated
-   submission. Vanilla JS only.
-   ========================================================= */
-
 'use strict';
 
 /* ---------------- Config ---------------- */
@@ -143,7 +137,6 @@ attachLiveValidation(loginEmail, loginRules[loginEmail.id]);
 attachLiveValidation(loginPassword, loginRules[loginPassword.id]);
 
 loginForm.addEventListener('submit', (e) => {
-  e.preventDefault();
   const ok = [
     validateField(loginEmail, loginRules[loginEmail.id]),
     validateField(loginPassword, loginRules[loginPassword.id])
@@ -154,9 +147,6 @@ loginForm.addEventListener('submit', (e) => {
     if (firstInvalid) firstInvalid.focus();
     return;
   }
-  simulateSubmit(loginSubmit, () => {
-    showSuccess('Welcome back!', `Signed in as ${loginEmail.value.trim()}. (Simulated — no backend connected.)`);
-  });
 });
 
 /* =========================================================
@@ -168,7 +158,6 @@ const regUsername   = $('#reg-username');
 const regEmail      = $('#reg-email');
 const regPassword   = $('#reg-password');
 const regConfirm    = $('#reg-confirm');
-const regTerms      = $('#reg-terms');
 const registerSubmit = $('#register-submit');
 
 const registerRules = {
@@ -177,7 +166,6 @@ const registerRules = {
   [regEmail.id]:    [validators.required, validators.email],
   [regPassword.id]: [validators.required, validators.minLength],
   [regConfirm.id]:  [validators.required, (v) => v === regPassword.value || 'Passwords do not match.'],
-  [regTerms.id]:    [(checked) => checked || 'You must accept the Terms of Service.']
 };
 
 attachLiveValidation(regName, registerRules[regName.id]);
@@ -185,17 +173,14 @@ attachLiveValidation(regUsername, registerRules[regUsername.id]);
 attachLiveValidation(regEmail, registerRules[regEmail.id]);
 attachLiveValidation(regPassword, registerRules[regPassword.id]);
 attachLiveValidation(regConfirm, registerRules[regConfirm.id]);
-attachLiveValidation(regTerms, registerRules[regTerms.id]);
 
 registerForm.addEventListener('submit', (e) => {
-  e.preventDefault();
   const ok = [
     validateField(regName, registerRules[regName.id]),
     validateField(regUsername, registerRules[regUsername.id]),
     validateField(regEmail, registerRules[regEmail.id]),
     validateField(regPassword, registerRules[regPassword.id]),
     validateField(regConfirm, registerRules[regConfirm.id]),
-    validateField(regTerms, registerRules[regTerms.id])
   ].every(Boolean);
 
   if (!ok) {
@@ -203,9 +188,6 @@ registerForm.addEventListener('submit', (e) => {
     if (firstInvalid) firstInvalid.focus();
     return;
   }
-  simulateSubmit(registerSubmit, () => {
-    showSuccess('Account created!', `Welcome to Orbit, ${regName.value.trim().split(' ')[0]}. (Simulated — no backend connected.)`);
-  });
 });
 
 /* =========================================================
@@ -236,7 +218,7 @@ regPassword.addEventListener('input', () => {
 });
 
 /* =========================================================
-   7. SIMULATED SUBMISSION + SUCCESS OVERLAY
+   7. SIMULATED SUBMISSION
    ========================================================= */
 function simulateSubmit(button, onDone) {
   const spinner = button.querySelector('.btn-spinner');
@@ -254,35 +236,9 @@ function simulateSubmit(button, onDone) {
   }, FAKE_LATENCY);
 }
 
-const successOverlay = $('#success-overlay');
-const successTitle   = $('#success-title');
-const successText    = $('#success-text');
-
-function showSuccess(title, text) {
-  successTitle.textContent = title;
-  successText.textContent = text;
-  successOverlay.classList.add('visible');
-
-  setTimeout(() => {
-    successOverlay.classList.remove('visible');
-    // reset forms after the overlay hides
-    if (currentPanel === 'login') loginForm.reset();
-    else registerForm.reset();
-    $$('.is-valid').forEach(el => el.classList.remove('is-valid'));
-    strengthMeter.classList.add('hidden');
-  }, 3200);
-}
-
 /* =========================================================
    8. ACCESSIBILITY EXTRAS
    ========================================================= */
-
-/* Escape key closes the success overlay early */
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && successOverlay.classList.contains('visible')) {
-    successOverlay.classList.remove('visible');
-  }
-});
 
 /* prevent fake anchor links from jumping to top */
 $$('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));

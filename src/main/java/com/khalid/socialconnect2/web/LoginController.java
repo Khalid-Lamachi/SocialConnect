@@ -16,7 +16,7 @@ public class LoginController {
 
     @GetMapping("/")
     public String firstPage() {
-        return "login";
+        return "authentification";
     }
 
     @PostMapping("/login")
@@ -27,9 +27,26 @@ public class LoginController {
         return "redirect:/home";
     }
 
+    @PostMapping("/signup")
+    public String signup(@RequestParam("firstname") String firstname, @RequestParam("lastname") String lastname,
+                         @RequestParam("email") String email, @RequestParam("password") String password, HttpSession session) {
+        User user = new User(firstname, lastname, email, null, password);
+        User saved = userService.SignUp(user);
+        if (saved == null)
+            return "redirect:/?error=email";
+        session.setAttribute("user", saved);
+        return "redirect:/home";
+    }
+
     @GetMapping("/loginplus")
     public String loginplus() {
         return "authentification";
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/";
     }
 
 }

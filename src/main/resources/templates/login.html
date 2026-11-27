@@ -24,7 +24,7 @@
     </p>
 </form>
 
-<form class="uiv-auth-form" id="signup" novalidate hidden>
+<form class="uiv-auth-form" id="signup" method="post" th:action="@{/signup}" novalidate hidden>
     <p class="uiv-auth-title">Create your account</p>
     <div class="uiv-auth-input-container">
         <input type="text" name="firstname" placeholder="Enter your first name" required>
@@ -34,6 +34,7 @@
     </div>
     <div class="uiv-auth-input-container">
         <input type="email" name="email" placeholder="Enter email" autocomplete="email" required>
+        <p th:if="${param.error}" style="color:red; margin:0px">Cet email est déjà utilisé.</p>
     </div>
     <div class="uiv-auth-input-container">
         <input type="password" name="password" placeholder="Create password" autocomplete="new-password" required>

@@ -13,14 +13,25 @@ import lombok.NoArgsConstructor;
 public class User {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @NotBlank
+    @NotBlank(message = "Le nom ne doit pas être vide ")
     private String firstname;
     @NotBlank
     private String lastname;
     @NotBlank
+    @Column(unique = true)
     private String email;
     @NotBlank
+    @Column(unique = true)
     private String login;
     @NotBlank
     private String password;
+
+    public User(String firstname, String lastname, String email, String login, String password) {
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.email = email;
+        this.login = login;
+        this.password = password;
+    }
+
 }
