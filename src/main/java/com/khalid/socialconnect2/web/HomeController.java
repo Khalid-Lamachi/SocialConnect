@@ -9,8 +9,18 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class HomeController {
-    @GetMapping("/home")
+
+    @GetMapping("/accueil")
     public String home(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) return "redirect:/";
+        model.addAttribute("user", user);
+        model.addAttribute("activePage", "accueil");
+        return "accueil";
+    }
+
+    @GetMapping("/home2")
+    public String home2(HttpSession session, Model model) {
         User user = (User) session.getAttribute("user");
         if (user == null) return "redirect:/";
         model.addAttribute("user", user);

@@ -5,6 +5,7 @@ import com.khalid.socialconnect2.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -24,7 +25,7 @@ public class LoginController {
         User user = userService.authenticate(email, password);
         if (user == null) return "redirect:/";
         session.setAttribute("user", user);
-        return "redirect:/home";
+        return "redirect:/accueil";
     }
 
     @PostMapping("/signup")
@@ -35,15 +36,10 @@ public class LoginController {
         if (saved == null)
             return "redirect:/?error=email";
         session.setAttribute("user", saved);
-        return "redirect:/home";
+        return "redirect:/accueil";
     }
 
-    @GetMapping("/loginplus")
-    public String loginplus() {
-        return "authentification";
-    }
-
-    @GetMapping("/logout")
+    @PostMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
         return "redirect:/";

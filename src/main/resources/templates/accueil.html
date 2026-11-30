@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect</title>
+    <link rel="stylesheet" th:href="@{/CSS/accueil.css}">
+</head>
+<body>
+<div class="page-content" layout:fragment="content">
+    <main class="page-main">
+
+        <!-- Feed header -->
+        <div class="flex items-center justify-between mb-4 px-1">
+            <h1 class="text-lg font-extrabold tracking-tight">Home Feed</h1>
+            <span class="text-xs font-semibold text-aqua-dark bg-aqua-soft rounded-full px-3 py-1">Latest</span>
+        </div>
+
+        <!-- Feed tabs -->
+        <div class="feed-tabs" role="tablist" aria-label="Feed filter">
+            <button type="button" class="feed-tab feed-tab--active" role="tab" aria-selected="true" data-feed="friends">Friends</button>
+            <button type="button" class="feed-tab" role="tab" aria-selected="false" data-feed="discover">Discover</button>
+        </div>
+
+        <div id="feed-friends">
+            <article class="post-card">
+                <header class="post-header">
+                    <span class="w-11 h-11 rounded-full bg-gradient-to-br from-ink to-brand text-white text-sm font-bold flex items-center justify-center shrink-0">OT</span>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold truncate">Omar Tazi <span class="font-normal text-slate-400">· 12h</span></p>
+                        <p class="text-xs text-slate-500 truncate">@omartazi</p>
+                    </div>
+                    <div class="post-menu">
+                        <button class="post-menu-btn" aria-label="Post options" aria-haspopup="true" aria-expanded="false">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+                        </button>
+                        <div class="post-menu-panel hidden" role="menu">
+                            <button type="button" class="post-menu-item" data-action="edit" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                Modifier
+                            </button>
+                            <button type="button" class="post-menu-item post-menu-item--danger" data-action="delete" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                                Supprimer
+                            </button>
+                        </div>
+                    </div>
+                </header>
+                <p class="post-text">
+                    Our little rooftop garden after six months. From bare concrete to this. Urban farming works.
+                </p>
+                <div class="post-image">
+                    <svg viewBox="0 0 600 300" class="w-full h-auto block" role="img" aria-label="Rooftop garden with planters">
+                        <defs>
+                            <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2f5f5"/><stop offset="1" stop-color="#a8dcd9"/></linearGradient>
+                        </defs>
+                        <rect width="600" height="300" fill="url(#dusk)"/>
+                        <rect x="0" y="218" width="600" height="82" fill="#8a6f55"/>
+                        <rect x="0" y="218" width="600" height="10" fill="#7a6048"/>
+                        <g><rect x="70" y="176" width="130" height="46" rx="6" fill="#b3543f"/><path d="M85 176 q10 -40 30 -34 q6 -26 26 -20 q24 -10 30 16 q20 -4 18 38 Z" fill="#2e8b57"/><path d="M105 176 q4 -28 18 -30" stroke="#256d46" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+                        <g><rect x="250" y="186" width="110" height="36" rx="6" fill="#c96f4a"/><path d="M262 186 q6 -30 24 -28 q4 -20 22 -16 q20 -8 24 14 q16 -2 14 30 Z" fill="#3aa76d"/></g>
+                        <g><rect x="410" y="170" width="130" height="52" rx="6" fill="#a8503f"/><path d="M425 170 q8 -34 26 -30 q8 -24 28 -18 q22 -8 26 18 q18 -4 16 30 Z" fill="#2e8b57"/><circle cx="462" cy="128" r="6" fill="#e74c3c"/><circle cx="488" cy="120" r="6" fill="#e74c3c"/><circle cx="510" cy="132" r="6" fill="#e74c3c"/></g>
+                        <rect x="30" y="196" width="24" height="26" rx="4" fill="#d9a441"/><path d="M36 196 q2 -16 12 -16 q10 0 10 16" stroke="#2e8b57" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <footer class="post-footer">
+                    <button class="post-action like-btn" data-count="96">
+                        <svg class="like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg>
+                        <span class="like-count">96</span>
+                    </button>
+                    <button class="post-action comment-toggle" aria-expanded="false" aria-label="Show comments">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>18</span>
+                    </button>
+                    <button class="post-action save-btn">
+                        <svg class="save-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        <span>Save</span>
+                    </button>
+                </footer>
+
+                <!-- Comments -->
+                <div class="comments-section hidden">
+                    <div class="comment">
+                        <span class="comment-avatar bg-gradient-to-br from-aqua to-brand">AB</span>
+                        <div class="comment-bubble">
+                            <p class="comment-name">Amina Benali <span>&middot; 9h</span></p>
+                            <p class="comment-text">The tomato plants are thriving! Tutorial when?</p>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <span class="comment-avatar bg-gradient-to-br from-brand to-sunny">SI</span>
+                        <div class="comment-bubble">
+                            <p class="comment-name">Salma Idrissi <span>&middot; 8h</span></p>
+                            <p class="comment-text">Inspiring — starting my balcony version this spring.</p>
+                        </div>
+                    </div>
+                    <form class="comment-form">
+                        <span class="comment-avatar bg-gradient-to-br from-brand to-aqua">K</span>
+                        <input type="text" class="comment-input" placeholder="Write a comment..." aria-label="Write a comment" />
+                        <button type="submit" class="comment-send" aria-label="Send comment">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </article>
+
+            <!-- End of feed -->
+            <p class="text-center text-xs text-slate-400 py-6">You're all caught up</p>
+        </div><!-- /feed-friends -->
+
+        <!-- ========== DISCOVER FEED ========== -->
+        <div id="feed-discover" class="hidden">
+
+            <article class="post-card">
+                <header class="post-header">
+                    <span class="w-11 h-11 rounded-full bg-gradient-to-br from-brand to-aqua text-white text-sm font-bold flex items-center justify-center shrink-0">OT</span>
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold truncate">Omar Tazi <span class="font-normal text-slate-400">· 3h</span></p>
+                        <p class="text-xs text-slate-500 truncate">@omar_t</p>
+                    </div>
+                </header>
+                <p class="post-text">
+                    Anyone else moving internal tools from REST to GraphQL? Curious how it went for your team.
+                </p>
+                <footer class="post-footer">
+                    <button class="post-action like-btn" data-count="41">
+                        <svg class="like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        <span class="like-count">41</span>
+                    </button>
+                    <button class="post-action save-btn">
+                        <svg class="save-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        <span>Save</span>
+                    </button>
+                </footer>
+            </article>
+        </div><!-- /feed-discover -->
+
+    </main>
+
+    <!-- ==================== RIGHT SIDEBAR (demandes d'amis) ==================== -->
+    <aside class="right-aside">
+        <!-- Invitations reçues : accepter / refuser -->
+        <section class="side-card" aria-labelledby="invites-title">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="invites-title" class="side-title !mb-0">Invitations reçues</h2>
+                <span id="invites-counter" class="request-counter">2</span>
+            </div>
+            <ul id="invites-list" class="invite-list">
+                <li class="person-row invite-row" data-name="Salma Idrissi">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-brand to-sunny text-white text-xs font-bold flex items-center justify-center shrink-0">SI</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[13px] font-bold truncate">Salma Idrissi</p>
+                        <p class="text-[11px] text-slate-500 truncate">@salma.idrissi · 4 amis en commun</p>
+                    </div>
+                    <div class="invite-actions">
+                        <button type="button" class="invite-btn invite-btn--accept" data-invite="accept" aria-label="Accepter l'invitation de Salma Idrissi" title="Accepter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </button>
+                        <button type="button" class="invite-btn invite-btn--decline" data-invite="decline" aria-label="Refuser l'invitation de Salma Idrissi" title="Refuser">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </li>
+                <li class="person-row invite-row" data-name="Rachid Benjelloun">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-aqua to-brand text-white text-xs font-bold flex items-center justify-center shrink-0">RB</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[13px] font-bold truncate">Rachid Benjelloun</p>
+                        <p class="text-[11px] text-slate-500 truncate">@rachid.b · 2 amis en commun</p>
+                    </div>
+                    <div class="invite-actions">
+                        <button type="button" class="invite-btn invite-btn--accept" data-invite="accept" aria-label="Accepter l'invitation de Rachid Benjelloun" title="Accepter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </button>
+                        <button type="button" class="invite-btn invite-btn--decline" data-invite="decline" aria-label="Refuser l'invitation de Rachid Benjelloun" title="Refuser">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+            <p id="invites-empty" class="invites-empty hidden">Aucune invitation en attente.</p>
+        </section>
+
+        <!-- Suggestions d'amis : envoi de demandes d'amis -->
+        <section class="side-card" aria-labelledby="friends-title">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="friends-title" class="side-title !mb-0">Personnes à suivre</h2>
+                <span id="request-counter" class="request-counter hidden">0 envoyée</span>
+            </div>
+            <ul class="friend-list">
+                <li class="person-row">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-sunny to-brand text-ink text-xs font-bold flex items-center justify-center shrink-0">LA</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[13px] font-bold truncate">Lina Alaoui</p>
+                        <p class="text-[11px] text-slate-500 truncate">@lina.alaoui · 3 amis en commun</p>
+                    </div>
+                    <button type="button" class="friend-add-btn" data-name="Lina Alaoui" aria-label="Envoyer une demande d'ami à Lina Alaoui" title="Ajouter">
+                        <svg class="icon-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+                        <svg class="icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="clock-hand" d="M12 7v5l3 2"/></svg>
+                    </button>
+                </li>
+                <li class="person-row">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-aqua to-sunny text-ink text-xs font-bold flex items-center justify-center shrink-0">NE</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[13px] font-bold truncate">Nora El Amrani</p>
+                        <p class="text-[11px] text-slate-500 truncate">@nora_ea · 5 amis en commun</p>
+                    </div>
+                    <button type="button" class="friend-add-btn" data-name="Nora El Amrani" aria-label="Envoyer une demande d'ami à Nora El Amrani" title="Ajouter">
+                        <svg class="icon-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+                        <svg class="icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="clock-hand" d="M12 7v5l3 2"/></svg>
+                    </button>
+                </li>
+                <li class="person-row">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-brand to-aqua text-white text-xs font-bold flex items-center justify-center shrink-0">KC</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[13px] font-bold truncate">Karim Chraibi</p>
+                        <p class="text-[11px] text-slate-500 truncate">@karim.c · 2 amis en commun</p>
+                    </div>
+                    <button type="button" class="friend-add-btn" data-name="Karim Chraibi" aria-label="Envoyer une demande d'ami à Karim Chraibi" title="Ajouter">
+                        <svg class="icon-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+                        <svg class="icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="clock-hand" d="M12 7v5l3 2"/></svg>
+                    </button>
+                </li>
+                <li class="person-row">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-aqua-dark to-brand text-white text-xs font-bold flex items-center justify-center shrink-0">HZ</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[13px] font-bold truncate">Hamza Zahidi</p>
+                        <p class="text-[11px] text-slate-500 truncate">@hamza.dev · 8 amis en commun</p>
+                    </div>
+                    <button type="button" class="friend-add-btn" data-name="Hamza Zahidi" aria-label="Envoyer une demande d'ami à Hamza Zahidi" title="Ajouter">
+                        <svg class="icon-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+                        <svg class="icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="clock-hand" d="M12 7v5l3 2"/></svg>
+                    </button>
+                </li>
+                <li class="person-row">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-brand to-sunny text-white text-xs font-bold flex items-center justify-center shrink-0">IM</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[13px] font-bold truncate">Imane Mouline</p>
+                        <p class="text-[11px] text-slate-500 truncate">@imane.m · 1 ami en commun</p>
+                    </div>
+                    <button type="button" class="friend-add-btn" data-name="Imane Mouline" aria-label="Envoyer une demande d'ami à Imane Mouline" title="Ajouter">
+                        <svg class="icon-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+                        <svg class="icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path class="clock-hand" d="M12 7v5l3 2"/></svg>
+                    </button>
+                </li>
+            </ul>
+            <a href="#" class="see-more block text-center text-xs font-semibold text-brand hover:text-brand-dark py-2.5 mt-1 border-t border-slate-100">Voir plus</a>
+        </section>
+    </aside>
+
+
+    <!-- ============ DELETE CONFIRM MODAL ============ -->
+    <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+        <div class="modal-box">
+      <span class="modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      </span>
+            <h3 id="delete-title" class="text-base font-extrabold mt-3">Supprimer ce post ?</h3>
+            <p class="text-sm text-slate-500 mt-1">Cette action est définitive. Le post ne sera plus visible.</p>
+            <div class="flex gap-2.5 mt-5">
+                <button type="button" id="delete-cancel" class="modal-btn modal-btn--ghost">Annuler</button>
+                <button type="button" id="delete-confirm" class="modal-btn modal-btn--danger">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script th:src="@{/JS/accueil.js}"></script>
+</div>
+</body>
+</html>
