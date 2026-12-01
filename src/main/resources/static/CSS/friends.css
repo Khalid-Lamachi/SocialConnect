@@ -1,0 +1,8 @@
+#friends-page .friends-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+}
+#friends-page .friend-card[hidden] { display: none; }
+#friends-page .menu-pop { animation: fc-pop .12s ease-out; transform-origin: top right; }
+@keyframes fc-pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
