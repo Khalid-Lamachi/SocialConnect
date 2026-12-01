@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Data
 @NoArgsConstructor @AllArgsConstructor
@@ -25,6 +27,18 @@ public class User {
     private String login;
     @NotBlank
     private String password;
+
+    @Column(length = 200)
+    private String bio;
+
+    private LocalDateTime createdAt;
+
+    private String location;
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
 
     public User(String firstname, String lastname, String email, String login, String password) {
         this.firstname = firstname;

@@ -1,5 +1,5 @@
 /* ---------- Page wrapper (central content only) ---------- */
-.page-main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.page-main { max-width: 60vw; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 @media (min-width: 640px) { .page-main { padding-left: 1.5rem; padding-right: 1.5rem; } }
 
 /* ---------- Shared animation ---------- */
@@ -8,9 +8,6 @@
     to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* =========================================================
-   POSTS — same look as the Home Feed
-   ========================================================= */
 /* ---------- Post cards ---------- */
 .post-card {
     background: #fff;

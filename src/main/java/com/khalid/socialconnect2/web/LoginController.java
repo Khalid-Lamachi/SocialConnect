@@ -39,7 +39,7 @@ public class LoginController {
         return "redirect:/accueil";
     }
 
-    @PostMapping("/logout")
+    @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
         return "redirect:/";
